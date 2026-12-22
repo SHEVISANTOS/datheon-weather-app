@@ -1,0 +1,15 @@
+.forecast-title {
+  margin: 0 0 0.85rem;
+  font-size: 1.15rem;
+}
+
+/* Phones: one row that scrolls sideways */
+.forecast-list {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0 0 0.25rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}

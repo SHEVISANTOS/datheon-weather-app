@@ -1,0 +1,80 @@
+.search-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Mobile first: input and button stacked */
+.search-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.search-row input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.search-row input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.search-row button {
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  color: #0f172a;
+  background-color: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.search-row button:hover {
+  opacity: 0.9;
+}
+
+.search-row button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.search-row button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.search-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--danger);
+}
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* From tablet width: input and button side by side */
+@media (min-width: 480px) {
+  .search-row {
+    flex-direction: row;
+  }
+}

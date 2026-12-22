@@ -4,7 +4,24 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>task-3-weather-app</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Weather | Mbogo</title>
+    <script>
+      // Apply the saved theme before the page is drawn, so light-mode
+      // visitors do not see a flash of dark colours while React loads.
+      {
+        const savedTheme = localStorage.getItem('theme')
+        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
+        if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
+          document.documentElement.setAttribute('data-theme', 'light')
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

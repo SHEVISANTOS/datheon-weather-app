@@ -1,18 +1,24 @@
 # PLAN — Task 3: Weather App
 
 Required: search any city; show temperature, condition with dynamic icon,
-humidity, wind speed, pressure; 5-day forecast; loading spinner; friendly
-error for an invalid city.
+humidity, wind speed, pressure; 5-day temperature forecast; loading spinner;
+friendly error for an invalid city; mobile responsive.
+
+Suggested approach (Datheon): async fetch() with try/catch; background
+gradient that changes for sunny, rainy and nighttime; forecast cards with
+Array.map().
 
 ## Features
 
-1. [ ] Search bar (Enter key + button)
-2. [ ] Fetch current weather (`/data/2.5/weather`, `units=metric`)
-3. [ ] Current weather card: city, temp, condition, icon, humidity, wind, pressure
-4. [ ] Loading spinner while fetching
-5. [ ] Error message for invalid city or network failure
-6. [ ] 5-day forecast from `/data/2.5/forecast` (3-hourly data grouped into one entry per day)
-7. [ ] Background or theme that changes with the condition (sunny, rainy, cloudy)
+1. [x] Search bar (Enter key + button)
+2. [x] Fetch current weather (`/data/2.5/weather`, `units=metric`)
+3. [x] Current weather card: city, temp, condition, icon, humidity, wind, pressure
+4. [x] Loading spinner while fetching
+5. [x] Error message for invalid city or network failure
+6. [ ] 5-day forecast from `/data/2.5/forecast` (3-hourly data grouped into one entry per day),
+   shown as cards with `Array.map()`: day, icon, high / low temperature
+7. [ ] Background gradient that changes with the condition: sunny, cloudy, rainy,
+   snow/thunder, and nighttime (from the icon code ending in `n`)
 8. [ ] °C / °F toggle
 9. [ ] Remember the last searched city in localStorage
 10. [ ] Extra: recent-search chips (last 5 cities, click to search again)

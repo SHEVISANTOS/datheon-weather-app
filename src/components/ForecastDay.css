@@ -1,0 +1,46 @@
+.forecast-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  /* Phones: fixed width so the row scrolls sideways */
+  flex: 0 0 92px;
+  padding: 0.75rem 0.5rem;
+  background-color: var(--bg);
+  border-radius: var(--radius);
+  /* Snap each card into place while scrolling */
+  scroll-snap-align: start;
+}
+
+.forecast-day p {
+  margin: 0;
+}
+
+.forecast-name {
+  font-weight: 600;
+}
+
+.forecast-day img {
+  background-color: var(--icon-bg);
+  border-radius: 50%;
+}
+
+.forecast-temps {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.forecast-max {
+  font-weight: 600;
+}
+
+.forecast-min {
+  color: var(--text-muted);
+}
+
+/* Wider screens: the 5 cards share the row equally */
+@media (min-width: 600px) {
+  .forecast-day {
+    flex: 1;
+  }
+}

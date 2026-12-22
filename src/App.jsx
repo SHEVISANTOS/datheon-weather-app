@@ -1,121 +1,95 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import Header from './components/Header.jsx'
+import SearchBar from './components/SearchBar.jsx'
+import WeatherCard from './components/WeatherCard.jsx'
+import Spinner from './components/Spinner.jsx'
+import ErrorMessage from './components/ErrorMessage.jsx'
+import Forecast from './components/Forecast.jsx'
+import { getCurrentWeather, getForecast } from './services/weatherApi.js'
+import { groupForecastByDay } from './utils/groupForecast.js'
+import { getWeatherMood } from './utils/weatherMood.js'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  // status is one of: 'idle' (nothing searched yet), 'loading', 'success', 'error'
+  const [status, setStatus] = useState('idle')
+  const [weather, setWeather] = useState(null)
+  // The next 5 days, already grouped (see utils/groupForecast.js)
+  const [forecastDays, setForecastDays] = useState([])
+  // error is null, or { type, message } when a search fails
+  const [error, setError] = useState(null)
+  // 'C' or 'F'. Only changes how numbers are shown, so no new request is needed.
+  const [unit, setUnit] = useState('C')
+  // Remembered so the "Try again" button can repeat the search
+  const [lastCity, setLastCity] = useState('')
+
+  async function handleSearch(city) {
+    setLastCity(city)
+    setStatus('loading')
+    setError(null)
+
+    try {
+      // Start both requests at the same time and wait until both have answered.
+      // If either one fails, we jump to catch.
+      const results = await Promise.all([getCurrentWeather(city), getForecast(city)])
+      const currentData = results[0]
+      const forecastData = results[1]
+
+      setWeather(currentData)
+      setForecastDays(groupForecastByDay(forecastData))
+      setStatus('success')
+    } catch (caughtError) {
+      // Errors from weatherApi.js have a type; anything unexpected counts as 'other'
+      let type = 'other'
+      if (caughtError.type) {
+        type = caughtError.type
+      }
+      setError({ type: type, message: caughtError.message })
+      setStatus('error')
+    }
+  }
+
+  function handleRetry() {
+    handleSearch(lastCity)
+  }
+
+  // The background follows the weather. While a new search loads we keep the
+  // old background (weather still holds the last result), so it does not flicker.
+  let mood = 'default'
+  if (status === 'success' || status === 'loading') {
+    mood = getWeatherMood(weather)
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app" data-mood={mood}>
+      <Header />
 
-      <div className="ticks"></div>
+      <main className="app-layout">
+        <section className="panel" aria-label="Search">
+          <SearchBar onSearch={handleSearch} isLoading={status === 'loading'} />
+        </section>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <section className="panel" aria-live="polite">
+          {status === 'idle' && (
+            <p className="placeholder-text">Search a city to see its weather.</p>
+          )}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+          {status === 'loading' && <Spinner />}
+
+          {status === 'error' && (
+            <ErrorMessage type={error.type} message={error.message} onRetry={handleRetry} />
+          )}
+
+          {status === 'success' && <WeatherCard weather={weather} unit={unit} onUnitChange={setUnit} />}
+        </section>
+
+        {status === 'success' && forecastDays.length > 0 && (
+          <div className="panel">
+            <Forecast days={forecastDays} unit={unit} />
+          </div>
+        )}
+      </main>
+    </div>
   )
 }
 
