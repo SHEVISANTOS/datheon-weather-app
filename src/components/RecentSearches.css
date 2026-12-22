@@ -1,0 +1,70 @@
+.recent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.recent-title {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* The chips wrap onto more lines on small screens */
+.recent-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One pill holding two buttons: the city name and the × */
+.recent-chip {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.recent-chip:hover {
+  border-color: var(--accent);
+}
+
+.recent-chip button {
+  color: var(--text);
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.recent-search {
+  padding: 0.3rem 0.4rem 0.3rem 0.85rem;
+  font-size: 0.9rem;
+}
+
+.recent-search:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.recent-remove {
+  padding: 0.3rem 0.75rem 0.3rem 0.35rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--text-muted);
+}
+
+.recent-remove:hover {
+  color: var(--danger);
+}
+
+.recent-chip button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-radius: 999px;
+}

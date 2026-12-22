@@ -11,6 +11,11 @@ function WeatherCard({ weather, unit, onUnitChange }) {
   // The API sends a list of conditions; the first one is the main one
   const condition = weather.weather[0]
   const iconUrl = 'https://openweathermap.org/img/wn/' + condition.icon + '@2x.png'
+  // Night icons end in "n"; the moon is dark grey, so it gets a light circle
+  let iconClass = 'weather-icon'
+  if (condition.icon.endsWith('n')) {
+    iconClass = 'weather-icon weather-icon-night'
+  }
 
   // Converted for display; the data itself stays in °C (see utils/units.js)
   const temperature = convertTemp(weather.main.temp, unit)
@@ -29,7 +34,7 @@ function WeatherCard({ weather, unit, onUnitChange }) {
 
       <div className="weather-main">
         <img
-          className="weather-icon"
+          className={iconClass}
           src={iconUrl}
           alt={condition.description}
           width="100"

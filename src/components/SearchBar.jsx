@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import './SearchBar.css'
 
-function SearchBar({ onSearch, isLoading }) {
-  // What the user is typing (a controlled input)
-  const [city, setCity] = useState('')
+// The text in the box (city) is owned by App, so App can fill it in
+// when a recent-search chip is clicked. This component only shows it.
+function SearchBar({ city, onCityChange, onSearch, isLoading }) {
   const [error, setError] = useState('')
 
   // A form submit happens on both Enter and a button click
@@ -21,7 +21,7 @@ function SearchBar({ onSearch, isLoading }) {
   }
 
   function handleChange(event) {
-    setCity(event.target.value)
+    onCityChange(event.target.value)
     // Hide the hint as soon as the user starts typing again
     if (error !== '') {
       setError('')

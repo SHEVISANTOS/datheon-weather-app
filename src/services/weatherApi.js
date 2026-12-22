@@ -1,5 +1,7 @@
 // All calls to the OpenWeatherMap API live in this file.
 
+import { groupForecastByDay } from '../utils/groupForecast.js'
+
 const BASE_URL = 'https://api.openweathermap.org/data/2.5'
 
 // Vite reads this from the .env file (never hard-code the key)
@@ -73,4 +75,15 @@ export function getCurrentWeather(city) {
 // The forecast for one city: 40 entries, one every 3 hours, for 5 days
 export function getForecast(city) {
   return fetchWeatherData('forecast', city)
+}
+
+// Everything the app shows for one city, fetched together.
+// Both requests start at the same time; if either fails, this throws.
+// Returns { current, forecastDays }.
+export async function getCityWeather(city) {
+  const results = await Promise.all([getCurrentWeather(city), getForecast(city)])
+  return {
+    current: results[0],
+    forecastDays: groupForecastByDay(results[1]),
+  }
 }

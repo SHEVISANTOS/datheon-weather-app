@@ -41,6 +41,11 @@
   border-radius: 50%;
 }
 
+.weather-icon-night {
+  /* The night icons (moon) are dark grey, so they need a light circle */
+  background-color: #cbd5e1;
+}
+
 .weather-main p {
   margin: 0;
 }

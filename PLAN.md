@@ -15,13 +15,13 @@ Array.map().
 3. [x] Current weather card: city, temp, condition, icon, humidity, wind, pressure
 4. [x] Loading spinner while fetching
 5. [x] Error message for invalid city or network failure
-6. [ ] 5-day forecast from `/data/2.5/forecast` (3-hourly data grouped into one entry per day),
+6. [x] 5-day forecast from `/data/2.5/forecast` (3-hourly data grouped into one entry per day),
    shown as cards with `Array.map()`: day, icon, high / low temperature
-7. [ ] Background gradient that changes with the condition: sunny, cloudy, rainy,
+7. [x] Background gradient that changes with the condition: sunny, cloudy, rainy,
    snow/thunder, and nighttime (from the icon code ending in `n`)
-8. [ ] °C / °F toggle
-9. [ ] Remember the last searched city in localStorage
-10. [ ] Extra: recent-search chips (last 5 cities, click to search again)
+8. [x] °C / °F toggle
+9. [x] Remember the last searched city in localStorage
+10. [x] Extra: recent-search chips (last 5 cities, click to search again)
 
 ## Structure
 
