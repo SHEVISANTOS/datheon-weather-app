@@ -1,0 +1,49 @@
+# PLAN — Task 3: Weather App
+
+Required: search any city; show temperature, condition with dynamic icon,
+humidity, wind speed, pressure; 5-day forecast; loading spinner; friendly
+error for an invalid city.
+
+## Features
+
+1. [ ] Search bar (Enter key + button)
+2. [ ] Fetch current weather (`/data/2.5/weather`, `units=metric`)
+3. [ ] Current weather card: city, temp, condition, icon, humidity, wind, pressure
+4. [ ] Loading spinner while fetching
+5. [ ] Error message for invalid city or network failure
+6. [ ] 5-day forecast from `/data/2.5/forecast` (3-hourly data grouped into one entry per day)
+7. [ ] Background or theme that changes with the condition (sunny, rainy, cloudy)
+8. [ ] °C / °F toggle
+9. [ ] Remember the last searched city in localStorage
+10. [ ] Extra: recent-search chips (last 5 cities, click to search again)
+
+## Structure
+
+```
+src/
+├── components/  SearchBar.jsx  WeatherCard.jsx  Forecast.jsx  Spinner.jsx  ErrorMessage.jsx
+├── services/    weatherApi.js   (all API calls live here)
+├── App.jsx
+└── index.css
+```
+
+## API notes
+
+- Key comes from `import.meta.env.VITE_WEATHER_API_KEY` (set in `.env`, never committed).
+- Search by city name with `?q={city}`. OpenWeather marks this as deprecated
+  but it still works; the Geocoding API is the long-term replacement.
+- Icons: `https://openweathermap.org/img/wn/{icon}@2x.png`
+- UI states: idle, loading, success, error.
+
+## Test before each commit
+
+- Search a real city (Mwanza, London) with Enter and with the button
+- Search nonsense ("asdfgh") and an empty box
+- Turn off the network and search (friendly error, no crash)
+- Phone width of 360px, light and dark mode
+
+## Deploy
+
+- [ ] Push to GitHub (datheon-weather-app)
+- [ ] Vercel: add `VITE_WEATHER_API_KEY` under Environment Variables, then redeploy
+- [ ] Live link in README and repo About section
